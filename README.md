@@ -2,6 +2,10 @@
 
 Proyecto final del curso de React JS desarrollado por Eric Capalbo. Es una tienda de componentes y periféricos gamer que permite consultar productos, agregarlos al carrito y administrar el catálogo mediante Firebase.
 
+## Sitio publicado
+
+[Visitar Tienda Gamer](https://tienda-gamer-talento-tech-2026.vercel.app/)
+
 ## Funcionalidades
 
 - Catálogo de productos conectado a Firestore.
