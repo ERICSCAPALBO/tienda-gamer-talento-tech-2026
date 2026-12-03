@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ram-01",
+    "name": "Memoria RAM DDR4 16 GB",
+    "brand": "Kingston",
+    "price": 45000,
+    "category": "Memorias RAM",
+    "description": "Memoria de 16 GB DDR4 para computadoras de escritorio.",
+    "stock": 10,
+    "image": ""
+  },
+  {
+    "id": "ssd-01",
+    "name": "Disco SSD NVMe 1 TB",
+    "brand": "Western Digital",
+    "price": 95000,
+    "category": "Almacenamiento",
+    "description": "Almacenamiento sólido de 1 TB en formato M.2 NVMe.",
+    "stock": 6,
+    "image": ""
+  },
+  {
+    "id": "mouse-01",
+    "name": "Mouse gamer",
+    "brand": "Logitech",
+    "price": 35000,
+    "category": "Periféricos",
+    "description": "Mouse con conexión USB para jugar y trabajar.",
+    "stock": 8,
+    "image": ""
+  }
+]
