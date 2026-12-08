@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PRODUCT_IMAGES } from "../../../data/productImages";
+
 
 const FIELDS = [
   { name: "name", label: "Nombre", type: "text" },
@@ -41,10 +41,8 @@ export function ProductFormUI({
   errors,
   loading,
   isEditing = false,
-  imageMode,
   onChange,
   onFileChange,
-  onImageModeChange,
   onSubmit,
 }) {
   return (
@@ -161,94 +159,40 @@ export function ProductFormUI({
             />
           </div>
 
-          <fieldset className="opciones-imagen">
-            <legend>Imagen del producto</legend>
-
-            <label>
-              <input
-                type="radio"
-                name="imageMode"
-                checked={imageMode === "url"}
-                onChange={() => onImageModeChange("url")}
-              />
-              Usar un enlace
+          <div className="campo-producto campo-completo">
+            <label htmlFor="product-file">
+              Imagen del producto
             </label>
 
-            <label>
-              <input
-                type="radio"
-                name="imageMode"
-                checked={imageMode === "file"}
-                onChange={() => onImageModeChange("file")}
-              />
-              Subir un archivo
-            </label>
-          </fieldset>
+            <input
+              id="product-file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onFileChange}
+              required={!isEditing || !product.image}
+              aria-invalid={Boolean(errors.image)}
+              aria-describedby={errors.image ? "error-image" : undefined}
+            />
 
-          {imageMode === "url" ? (
-            <div className="campo-producto campo-completo">
-              <label htmlFor="product-image">
-                Enlace directo de la imagen
-              </label>
+            <p>
+              Seleccioná una imagen JPG, PNG o WebP de hasta 32 MB.
+            </p>
 
-              <input
-                id="product-image"
-                name="image"
-                type="url"
-                list="product-images"
-                placeholder="https://i.ibb.co/..."
-                value={product.image}
-                onChange={onChange}
-                aria-invalid={Boolean(errors.image)}
-                aria-describedby={
-                  errors.image ? "error-image" : undefined
-                }
-              />
+            {isEditing && product.image && (
+              <p>Si no elegís otra imagen, se conserva la actual.</p>
+            )}
 
-              <datalist id="product-images">
-                {PRODUCT_IMAGES.map((image) => (
-                  <option
-                    key={image.url}
-                    value={image.url}
-                    label={image.label}
-                  />
-                ))}
-              </datalist>
+            <FieldError
+              id="error-image"
+              message={errors.image}
+            />
+          </div>
 
-              <p>
-                Podés elegir uno de los enlaces sugeridos
-                o pegar el enlace de tu imagen.
-              </p>
-            </div>
-          ) : (
-            <div className="campo-producto campo-completo">
-              <label htmlFor="product-file">
-                Seleccionar archivo
-              </label>
-
-              <input
-                id="product-file"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={onFileChange}
-                aria-invalid={Boolean(errors.image)}
-                aria-describedby={
-                  errors.image ? "error-image" : undefined
-                }
-              />
-            </div>
-          )}
-
-          <FieldError
-            id="error-image"
-            message={errors.image}
-          />
-
-          {imageMode === "url" && product.image && (
+          {isEditing && product.image && (
             <img
               className="imagen-preview"
               src={product.image}
-              alt="Vista previa del producto"
+              alt="Imagen actual del producto"
             />
           )}
 

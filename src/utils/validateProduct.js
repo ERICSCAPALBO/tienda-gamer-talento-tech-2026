@@ -1,4 +1,4 @@
-export function validateProduct(product, file, imageMode) {
+export function validateProduct(product, file, isEditing = false) {
   const errors = {};
 
   if (!product.name.trim()) {
@@ -37,30 +37,17 @@ export function validateProduct(product, file, imageMode) {
     errors.description = "Ingresá una descripción.";
   }
 
-  if (imageMode === "url") {
-    try {
-      const url = new URL(product.image.trim());
-
-      if (
-        url.protocol !== "https:"
-        || ["ibb.co", "www.ibb.co"].includes(url.hostname)
-      ) {
-        errors.image = "Usá el enlace directo HTTPS de la imagen.";
-      }
-    } catch {
-      errors.image = "Ingresá una dirección válida para la imagen.";
-    }
-  } else {
-    if (!file) {
-      errors.image = "Seleccioná una imagen.";
-    } else if (
-      !["image/jpeg", "image/png", "image/webp"].includes(file.type)
-    ) {
-      errors.image = "Seleccioná una imagen JPG, PNG o WebP.";
-    } else if (file.size > 32 * 1024 * 1024) {
-      errors.image = "La imagen debe pesar como máximo 32 MB.";
-    }
+  if (!file) {
+  if (!isEditing || !product.image) {
+    errors.image = "Seleccioná una imagen.";
   }
+} else if (
+  !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+) {
+  errors.image = "Seleccioná una imagen JPG, PNG o WebP.";
+} else if (file.size > 32 * 1024 * 1024) {
+  errors.image = "La imagen debe pesar como máximo 32 MB.";
+}
 
   return errors;
 }

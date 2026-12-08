@@ -28,7 +28,6 @@ export function ProductFormContainer() {
 
   const [product, setProduct] = useState(INITIAL_PRODUCT);
   const [file, setFile] = useState(null);
-  const [imageMode, setImageMode] = useState("url");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -40,7 +39,6 @@ export function ProductFormContainer() {
 
     setProduct(INITIAL_PRODUCT);
     setFile(null);
-    setImageMode("url");
     setErrors({});
     setLoadError(null);
 
@@ -88,15 +86,6 @@ export function ProductFormContainer() {
     };
   }, [id]);
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-
-    setProduct((anterior) => ({
-      ...anterior,
-      [name]: value,
-    }));
-  }
-
   function handleFileChange(e) {
     setFile(e.target.files?.[0] || null);
   }
@@ -112,7 +101,7 @@ export function ProductFormContainer() {
 
     if (loading) return;
 
-    const newErrors = validateProduct(product, file, imageMode);
+    const newErrors = validateProduct(product, file, isEditing);
 
     setErrors(newErrors);
 
@@ -123,9 +112,9 @@ export function ProductFormContainer() {
     setLoading(true);
 
     try {
-      const imageUrl = imageMode === "file"
+      const imageUrl = file
         ? await uploadImage(file)
-        : product.image.trim();
+        : product.image;
 
       const productData = {
         name: product.name.trim(),
@@ -179,16 +168,23 @@ export function ProductFormContainer() {
     );
   }
 
+  function handleChange(e) {
+    const { name, value } = e.target;
+
+    setProduct((anterior) => ({
+      ...anterior,
+      [name]: value,
+    }));
+  }
+
   return (
     <ProductFormUI
       product={product}
       errors={errors}
       loading={loading}
       isEditing={isEditing}
-      imageMode={imageMode}
       onChange={handleChange}
       onFileChange={handleFileChange}
-      onImageModeChange={handleImageModeChange}
       onSubmit={handleSubmit}
     />
   );
